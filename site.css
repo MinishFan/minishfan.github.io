@@ -1,0 +1,389 @@
+@font-face {
+  font-family: Cinzel;
+  font-weight: 600 900;
+  font-display: swap;
+  src: url("fonts/cinzel.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Nunito Sans";
+  font-weight: 400 900;
+  font-display: swap;
+  src: url("fonts/nunitosans.woff2") format("woff2");
+}
+
+:root {
+  --ink: #143f30;
+  --body: #323e32;
+  --paper: #fcf8ed;
+  --gold: #b48b43;
+  --line: #d9c89f;
+  --display: Cinzel, Georgia, serif;
+  --wrap: min(86%, 1260px);
+  color: var(--ink);
+  background: var(--paper);
+  font: 500 100%/1.6 "Nunito Sans", sans-serif;
+  scroll-behavior: smooth;
+}
+* { box-sizing: border-box }
+body, h1, h2, p, ul { margin: 0 }
+a { color: inherit; text-decoration: none }
+button { font: inherit; cursor: pointer; color: inherit }
+a, button, summary { -webkit-tap-highlight-color: transparent; touch-action: manipulation }
+:focus-visible { outline: 3px solid #bc571a; outline-offset: 4px }
+.wrap { width: var(--wrap); margin: 0 auto }
+.symbols { position: absolute; width: 0; height: 0 }
+.icon {
+  width: 1.35em;
+  height: 1.35em;
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.9;
+}
+.skip { position: fixed; z-index: 4; left: 1em; top: -6em; background: white; padding: 1em }
+.skip:focus { top: 1em }
+
+/* Masthead */
+header { position: relative; z-index: 1; background: #fffcf4; border-bottom: 1px solid var(--line) }
+.masthead, .brand, nav, .github, .actions, .button, .kicker, .devices, .devices li,
+.section-title, .arrows, .viewer, footer .wrap, .top { display: flex; align-items: center }
+.masthead { min-height: 82px; justify-content: space-between; gap: clamp(32px, 4vw, 72px) }
+.brand {
+  gap: 9px;
+  font: 800 1.6rem/1 var(--display);
+  letter-spacing: -.05em;
+}
+.brand img { transform: rotate(-6deg) }
+nav { margin-left: auto; gap: clamp(28px, 3.2vw, 50px) }
+nav a, .github, .top { font-weight: 800; font-size: 1rem }
+nav a { position: relative; padding-block: 10px; color: #41483c }
+nav a[aria-current], nav a:hover, .top:hover { color: #127347 }
+nav a[aria-current]::after {
+  content: "";
+  position: absolute;
+  bottom: 1px;
+  inset-inline: 5%;
+  height: 2px;
+  background: var(--gold);
+}
+nav a[aria-current]::before {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  bottom: -3px;
+  left: calc(50% - 5px);
+  background: var(--gold);
+  width: 7px;
+  height: 7px;
+  border: 2px solid #fffcf4;
+  transform: rotate(45deg);
+}
+.github { gap: 9px; border: 1px solid #7e9178; padding: 9px 17px; border-radius: 30px }
+.github:hover, .guide:hover, button:hover { background-color: #e8eddd }
+.external { width: 15px; height: 15px; stroke-width: 2.4 }
+
+/* The paper and the painting meet along the edge of the sky. */
+.hero {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background: #fff5e0;
+  border-bottom: 1px solid #ccb47c;
+}
+.cover {
+  position: absolute;
+  inset: 0 0 0 auto;
+  z-index: -2;
+  width: min(86%, 1640px);
+  height: 100%;
+  object-fit: cover;
+  object-position: 58% center;
+  mask-image: linear-gradient(90deg, transparent, #000 12%);
+}
+.hero::before {
+  content: "";
+  z-index: -1;
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, transparent 10%, #fff5e0eb 33%, #fff5e0d9 39%, transparent 52%);
+}
+.intro { padding-block: clamp(52px, 4.3vw, 76px) }
+.kicker {
+  gap: 14px;
+  font-size: clamp(.74rem, .98vw, .87rem);
+  font-weight: 900;
+  color: #76521e;
+  text-transform: uppercase;
+  letter-spacing: .16em;
+}
+.hearts { display: inline-flex; gap: 4px }
+.hearts svg { width: 19px; height: 18px; shape-rendering: crispEdges }
+h1 {
+  margin: 23px 0 20px -.035em;
+  width: max-content;
+  font: 800 clamp(62px, 6.27vw, 97px)/.98 var(--display);
+  letter-spacing: -.035em;
+  word-spacing: .03em;
+  text-shadow: 0 3px #d8bc7e;
+}
+.intro p {
+  max-width: min(34vw, 494px);
+  font-size: clamp(1.05rem, 1.4vw, 1.28rem);
+  color: var(--body);
+  line-height: 1.55;
+  text-wrap: balance;
+}
+strong { font-weight: 800 }
+.intro strong { color: var(--ink) }
+.actions { gap: 15px; margin-top: 30px }
+.button {
+  gap: 11px;
+  padding: 0 28px;
+  justify-content: center;
+  min-height: 58px;
+  font-size: 1.1rem;
+  font-weight: 850;
+  border-radius: 10px;
+  border: 1px solid;
+  transition: background-color .18s, transform .18s;
+}
+.button:hover { transform: translateY(-2px) }
+.button:active { transform: translateY(1px) }
+.play {
+  color: #fffbe9;
+  background: #176345;
+  border-color: #164b31;
+  box-shadow: inset 0 0 0 3px #176345, inset 0 0 0 4px #d7bc71, 0 4px 0 #123f2c, 0 7px 12px #50380624;
+  padding-inline: 35px;
+}
+.play .icon { color: #ffdf8d; width: 1.15em }
+.play:hover { background: #21744c }
+.guide { background: #fffaf0a3; border-color: #8d916c; box-shadow: 0 3px 0 #664c2226 }
+.guide .icon { width: 1.21em }
+.devices { padding: 0; margin-top: 27px; list-style: none; color: #505c48; font-size: .92rem; font-weight: 700 }
+.devices li { gap: 7px }
+.devices li + li::before {
+  content: "";
+  background: #bba67b;
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  margin: 0 10px 0 17px;
+}
+.devices .icon { width: 1.46em; height: 1.46em }
+
+/* Screenshots */
+.gallery { padding-block: clamp(38px, 3.7vw, 62px) 25px }
+.section-title { gap: 26px; margin-bottom: 23px }
+h2 {
+  font: 750 clamp(1.55rem, 2.45vw, 2.3rem)/1.22 var(--display);
+  letter-spacing: -.042em;
+}
+.rule { position: relative; height: 1px; background: var(--line); flex: 1; margin-inline: 5px }
+.rule::before, .rule::after {
+  content: "";
+  position: absolute;
+  width: 7px;
+  height: 7px;
+  top: -3px;
+  transform: rotate(45deg);
+  background: var(--gold);
+}
+.rule::after { right: 0 }
+.arrows, .viewer { gap: 12px }
+[hidden] { display: none }
+button {
+  background: #fffdf6;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  display: grid;
+  place-items: center;
+  border: 1px solid #aca47b;
+  border-radius: 50%;
+}
+.previous .icon { transform: rotate(180deg) }
+#scenes {
+  --gap: clamp(16px, 1.8vw, 28px);
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: calc((100% - var(--gap) * 2) / 3);
+  gap: var(--gap);
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scrollbar-color: var(--gold) transparent;
+  scrollbar-width: thin;
+  padding: 0 0 12px;
+}
+.gallery:has(.arrows:not([hidden])) #scenes { scrollbar-width: none }
+#scenes a {
+  position: relative;
+  overflow: hidden;
+  scroll-snap-align: start;
+  border-radius: 13px;
+  box-shadow: 0 5px 8px -4px #503b1745;
+  background: #183527;
+  cursor: zoom-in;
+}
+#scenes a:focus-visible { outline: 4px solid #ffdd8e; outline-offset: -5px }
+#scenes a::after {
+  content: "";
+  position: absolute;
+  inset: 4px;
+  border-radius: 9px;
+  border: 1px solid #ffe6a590;
+}
+#scenes img, dialog img { width: 100%; height: auto; display: block }
+#scenes img { transition: transform .35s ease }
+#scenes a:hover img { transform: scale(1.04) }
+#scenes span {
+  position: absolute;
+  inset: auto 0 0;
+  color: white;
+  font-size: clamp(1rem, 1.3vw, 1.2rem);
+  font-weight: 800;
+  padding: 32px 20px 14px;
+  background: linear-gradient(transparent, #07180de8);
+  text-shadow: 0 1px 5px #08130d;
+}
+
+/* Image viewer */
+html:has(dialog[open]) { overflow: hidden }
+dialog {
+  width: min(92vw, 1280px, (100dvh - 110px) * 16 / 9);
+  position: fixed;
+  border: 1px solid var(--gold);
+  border-radius: 14px;
+  padding: 0;
+  overflow: hidden;
+  background: var(--paper);
+  color: var(--ink);
+}
+dialog::backdrop { background: #071811e6 }
+.viewer { justify-content: space-between; padding: 10px 14px; font-size: 1.05rem; font-weight: 800 }
+.close { position: absolute; top: 12px; right: 12px }
+
+/* Player questions and credits */
+.questions { padding-block: clamp(30px, 3vw, 56px) clamp(70px, 6vw, 100px) }
+.questions .section-title { margin-bottom: 26px }
+details { border-bottom: 1px solid var(--line) }
+summary {
+  cursor: pointer;
+  list-style: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  font-size: 1.13rem;
+  font-weight: 800;
+  padding-block: 18px;
+}
+summary::-webkit-details-marker { display: none }
+summary::after { content: "+"; font-size: 1.65rem; line-height: 1; font-weight: 500 }
+details[open] summary::after { content: "−" }
+details p { color: var(--body); max-width: 78ch; padding-bottom: 24px; font-size: 1.055rem }
+details a { text-decoration: underline; text-underline-offset: .15em; color: #17613d; font-weight: 800 }
+summary:hover, details a:hover { color: #905214 }
+footer { background: #f3edda; border-top: 1px solid var(--line); padding-block: 30px }
+footer .wrap { gap: 3vw }
+footer .brand { font-size: 1.25rem }
+footer p { font-size: .9rem; color: #535948 }
+.top { margin-left: auto; gap: 7px; white-space: nowrap }
+.top svg { transform: rotate(-90deg); width: 16px }
+
+@media (min-width: 1800px) {
+  .cover { right: calc(50% - 930px); mask-image: linear-gradient(90deg, transparent, #000 12% 89%, transparent) }
+  .hero::before { background: linear-gradient(90deg, transparent, #fff5e0e6 calc(50% - 100px), transparent calc(50% + 164px)) }
+}
+@media (max-width: 1199px) {
+  :root { --wrap: 89% }
+  .cover { width: 84%; object-position: 64% center }
+  .hero::before { background: linear-gradient(90deg, #fff5e0 16%, #fff5e0eb 39%, transparent 55%) }
+  .intro p { max-width: 38vw }
+  .button { min-height: 54px; padding-inline: 22px; font-size: 1.03rem }
+  .play { padding-inline: 30px }
+  .devices { font-size: .87rem }
+}
+@media (max-width: 990px) {
+  .cover { object-position: 69% center }
+  .hero::before { background: linear-gradient(90deg, #fff5e0 22%, #fff5e0eb 46%, transparent 63%) }
+  .intro { padding-block: 50px }
+  .intro p { max-width: 44vw }
+  .actions { gap: 12px }
+  .button { min-height: 52px; padding-inline: 18px; font-size: 1rem }
+  .play { padding-inline: 23px }
+  .brand { font-size: 1.35rem; gap: 6px }
+  .brand img { width: 48px; height: auto }
+  .masthead { gap: 28px; min-height: 74px }
+  nav { gap: 22px }
+  .github { padding: 8px 14px }
+  #scenes { grid-auto-columns: calc((100% - var(--gap)) / 2) }
+  footer .wrap { flex-wrap: wrap }
+  footer p { order: 1; width: 100% }
+}
+@media (max-width: 760px) {
+  :root { --wrap: 90% }
+  .masthead { flex-wrap: wrap; padding: 11px 0 9px; gap: 6px }
+  nav { order: 1; width: 100%; justify-content: center; gap: 10vw }
+  nav a, .github { font-size: .92rem }
+  nav a { padding-block: 7px }
+  nav a[aria-current]::after { bottom: 0 }
+  nav a[aria-current]::before { bottom: -4px }
+  .cover {
+    position: relative;
+    display: block;
+    width: 100%;
+    height: min(60vw, 345px);
+    object-position: right center;
+    mask-image: linear-gradient(0deg, transparent, black 21%);
+  }
+  .hero::before { display: none }
+  .intro {
+    text-align: center;
+    margin-top: 6px;
+    padding-block: 0 clamp(32px, 7vw, 50px);
+  }
+  .kicker, .actions, .devices { justify-content: center }
+  .kicker { font-size: .7rem; gap: 10px }
+  .hearts { gap: 3px }
+  .hearts svg { width: 16px; height: 15px }
+  h1 { margin: 16px auto; font-size: clamp(2.9rem, 12.6vw, 4.25rem); text-shadow: 0 2px #d8bc7e }
+  .intro p { margin-inline: auto; max-width: 440px; font-size: 1.025rem; text-wrap: balance }
+  .actions { margin-top: 21px }
+  .devices { margin-top: 22px }
+  .devices li + li::before { margin: 0 6px 0 13px }
+  .section-title { gap: 16px; margin-bottom: 17px }
+  h2 { font-size: clamp(1.25rem, 5vw, 1.55rem) }
+  .arrows { gap: 8px }
+  button { width: 40px; height: 40px }
+  summary { font-size: 1.05rem }
+  details p { font-size: 1rem }
+}
+@media (max-width: 600px) {
+  #scenes { grid-auto-columns: 100% }
+  .section-title { justify-content: space-between }
+  .rule { display: none }
+  .gallery { padding-block: 28px 8px }
+  .questions .section-title { margin-bottom: 9px }
+  footer .wrap { gap: 18px }
+  footer .brand { font-size: 1.05rem }
+  footer .brand img { width: 39px }
+  .top { font-size: .88rem }
+}
+@media (max-width: 380px) {
+  .brand { font-size: 1.16rem }
+  .brand img { width: 40px }
+  .actions { gap: 8px }
+  .button { font-size: .93rem; padding-inline: 14px; gap: 8px }
+  .devices { font-size: .8rem }
+  .devices li + li::before { margin: 0 1px 0 8px }
+  .external { display: none }
+  .section-title { gap: 8px }
+  h2 { font-size: 1.1rem }
+}
+@media (prefers-reduced-motion: reduce) {
+  :root { scroll-behavior: auto }
+  *, *::before, *::after { transition: none !important }
+}

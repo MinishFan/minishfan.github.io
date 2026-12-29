@@ -1,1 +1,164 @@
-<h1>Hello</h1>
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fcf7e9">
+  <title>The Minish Road — A fan-made 3D adventure | MinishFan</title>
+  <meta name="description" content="Explore Hyrule with Link and Ezlo in The Minish Road, an unofficial fan remake of The Legend of Zelda: The Minish Cap. Play in your browser and see the game in action.">
+  <link rel="canonical" href="https://minishfan.github.io/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="The Minish Road | MinishFan">
+  <meta property="og:description" content="A fan-made 3D adventure with Link and Ezlo, playable in your browser.">
+  <meta property="og:url" content="https://minishfan.github.io/">
+  <meta property="og:image" content="https://minishfan.github.io/images/stump.webp">
+  <meta property="og:image:alt" content="Link and Ezlo beside a hollow stump in Minish Woods">
+  <link rel="icon" type="image/svg+xml" href="images/ezlo.svg">
+  <link rel="preload" href="fonts/cinzel.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="site.css">
+  <script defer src="site.js"></script>
+</head>
+<body id="overview">
+  <a class="skip" href="#adventure">Skip to the game</a>
+  <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="github" viewBox="0 0 24 24">
+      <path fill="currentColor" stroke="none" d="M12 .7a11.6 11.6 0 0 0-3.66 22.6c.58.1.79-.25.79-.56v-2.16c-3.22.7-3.9-1.37-3.9-1.37-.52-1.34-1.29-1.7-1.29-1.7-1.05-.72.08-.71.08-.71 1.16.08 1.78 1.2 1.78 1.2 1.04 1.77 2.71 1.26 3.37.97.1-.75.4-1.26.74-1.55-2.57-.29-5.28-1.29-5.28-5.72 0-1.27.45-2.3 1.2-3.11-.12-.29-.52-1.47.11-3.07 0 0 .98-.31 3.19 1.19a11.12 11.12 0 0 1 5.8 0c2.21-1.5 3.18-1.19 3.18-1.19.64 1.6.24 2.78.12 3.07a4.48 4.48 0 0 1 1.2 3.11c0 4.45-2.71 5.42-5.3 5.71.42.37.79 1.07.79 2.15v3.18c0 .31.2.67.8.56A11.6 11.6 0 0 0 12 .7Z"/>
+    </symbol>
+    <symbol id="heart" viewBox="0 0 13 12">
+      <path fill="#8d3525" d="M2 0h3v1h1v1h1V1h1V0h3v1h1v1h1v4h-1v1h-1v1h-1v1H9v1H8v1H7v1H6v-1H5v-1H4V9H3V8H2V7H1V6H0V2h1V1h1Z"/>
+      <path fill="#df4830" d="M2 1h3v1h1v1h1V2h1V1h3v1h1v4h-1v1h-1v1H9v1H8v1H7v1H6v-1H5V9H4V8H3V7H2V6H1V2h1Z"/>
+      <path fill="#fa7150" d="M2 1h3v1h1v1H2v3H1V2h1Zm6 0h3v1H8Z"/>
+      <path fill="#fff5ce" d="M2 2h2v1H3v1H2Z"/>
+    </symbol>
+    <symbol id="chevron" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
+    <symbol id="book" viewBox="0 0 24 24">
+      <path d="M12 6C9 4.2 6 3.7 2 4.4v15c4-.7 7-.2 10 1.6 3-1.8 6-2.3 10-1.6v-15C18 3.7 15 4.2 12 6Zm0 0v15"/>
+    </symbol>
+  </svg>
+
+  <header>
+    <div class="wrap masthead">
+      <a class="brand" href="#overview"><img src="images/ezlo.svg" width="56" height="47" alt="">MinishFan</a>
+      <nav aria-label="Main">
+        <a href="#overview" aria-current="location">Overview</a>
+        <a href="#screenshots">Screenshots</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+      <a class="github" href="https://github.com/MinishFan/MinishCap" aria-label="Game source on GitHub">
+        <svg class="icon" aria-hidden="true"><use href="#github"/></svg>GitHub
+        <svg class="icon external" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg>
+      </a>
+    </div>
+  </header>
+  <main id="adventure">
+    <section class="hero" aria-labelledby="title">
+      <img class="cover" src="images/village.webp" width="1962" height="802" alt="" fetchpriority="high">
+      <div class="wrap">
+        <div class="intro">
+          <div class="kicker">
+            <span class="hearts" aria-hidden="true">
+              <svg><use href="#heart"/></svg><svg><use href="#heart"/></svg><svg><use href="#heart"/></svg>
+            </span>
+            Unofficial fan project
+          </div>
+          <h1 id="title">The Minish <br>Road</h1>
+          <p>Join Link and Ezlo in a fan-made 3D remake of <strong>The&nbsp;Legend of Zelda: The&nbsp;Minish&nbsp;Cap</strong>. Play right in your browser.</p>
+          <div class="actions">
+            <a class="button play" href="https://minishfan.github.io/MinishCap/">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" stroke="none" d="M5 4c0-1.7 1.6-2.5 3-1.7l13 8c1.3.8 1.3 2.6 0 3.4l-13 8c-1.4.8-3 0-3-1.7Z"/></svg>
+              Play here
+            </a>
+            <a class="button guide" href="https://github.com/MinishFan/MinishCap/blob/main/wiki/Controls.md">
+              <svg class="icon" aria-hidden="true"><use href="#book"/></svg>Player guide
+            </a>
+          </div>
+          <ul class="devices" aria-label="Supported controls">
+            <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="1" y="5" width="22" height="14" rx="2"/><path d="M5 9h.1M8.5 9h.1M12 9h.1M15.5 9h.1M19 9h.1M5 12h.1M8.5 12h.1M12 12h.1M15.5 12h.1M19 12h.1M8 15h8"/></svg>Keyboard</li>
+            <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6h8c4.2 0 5 3.2 6.4 10.1.6 3-2.1 4.2-4.1 2.1L15.2 15H8.8l-3.1 3.2c-2 2.1-4.7.9-4.1-2.1C3 9.2 3.8 6 8 6Z"/><path d="M5.5 10.6h4m-2-2v4m8-1h.1m2.4-2h.1"/></svg>Gamepad</li>
+            <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="5.3" y="1.5" width="13.4" height="21" rx="2.7"/><path d="M11 19.2h2"/></svg>Touch</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="screenshots" class="wrap gallery" aria-labelledby="gallery-title">
+      <div class="section-title">
+        <h2 id="gallery-title">In-game screenshots</h2>
+        <span class="rule"></span>
+        <div class="arrows" hidden>
+          <button type="button" class="previous" aria-label="Previous screenshots" aria-controls="scenes"><svg class="icon" aria-hidden="true"><use href="#chevron"/></svg></button>
+          <button type="button" aria-label="Next screenshots" aria-controls="scenes"><svg class="icon" aria-hidden="true"><use href="#chevron"/></svg></button>
+        </div>
+      </div>
+      <div id="scenes" tabindex="0" role="group" aria-label="Gameplay gallery">
+        <a href="images/stump.webp">
+          <img width="1280" height="720" src="images/stump.webp" alt="Link and Ezlo stand by a hollow tree stump">
+          <span>Minish Woods</span>
+        </a>
+        <a href="images/festival.webp">
+          <img width="1280" height="720" src="images/festival.webp" alt="Link and Zelda among the stalls in Hyrule Town">
+          <span>Picori Festival</span>
+        </a>
+        <a href="images/dragon.webp">
+          <img width="1280" height="720" src="images/dragon.webp" alt="Link faces Gleerok at the edge of a lava pool">
+          <span>Cave of Flames</span>
+        </a>
+        <a href="images/path.webp">
+          <img width="1280" height="720" src="images/path.webp" alt="A red Octorok crosses Link’s path" loading="lazy">
+          <span>South Hyrule Field</span>
+        </a>
+        <a href="images/ice-temple.webp">
+          <img width="1280" height="720" src="images/ice-temple.webp" alt="Link on a sheet of ice between burning torches" loading="lazy">
+          <span>Temple of Droplets</span>
+        </a>
+        <a href="images/guardian.webp">
+          <img width="1280" height="720" src="images/guardian.webp" alt="Link looks up at Mazaal and its giant hands" loading="lazy">
+          <span>Fortress of Winds</span>
+        </a>
+      </div>
+    </section>
+
+    <section id="faq" class="wrap questions" aria-labelledby="faq-title">
+      <div class="section-title"><h2 id="faq-title">Frequently asked questions</h2><span class="rule"></span></div>
+      <details>
+        <summary>Who made this site and the game?</summary>
+        <p><a href="https://github.com/MinishFan">MinishFan</a>, a fan of the original Game Boy Advance adventure, made both this website and the 3D remake. The project is independent and unaffiliated with Nintendo.</p>
+      </details>
+      <details>
+        <summary>What’s the adventure about?</summary>
+        <p>When Vaati turns Princess Zelda to stone, Link sets out to break the curse. With a talking cap named Ezlo, he can shrink to the size of the Minish. A crack in a wall becomes a doorway, and a puddle becomes a lake.</p>
+      </details>
+      <details>
+        <summary>How do I start playing?</summary>
+        <p>Choose <a href="https://minishfan.github.io/MinishCap/">Play here</a> in a browser with WebGL 2 support. You can play with a keyboard, a gamepad or the on-screen touch controls. On a keyboard, move with the arrow keys or WASD, talk with E and swing your sword with Space. The <a href="https://github.com/MinishFan/MinishCap/blob/main/wiki/Controls.md">player guide</a> lists all the controls.</p>
+      </details>
+      <details>
+        <summary>Can I move my save to another device?</summary>
+        <p>Yes. Saves stay in the browser you used to play. Open Settings in the game and choose <strong>Export save</strong>. Move the file to your other device, then choose <strong>Import save</strong> there. Check the chapter before replacing any existing progress.</p>
+      </details>
+      <details>
+        <summary>Where can I find the source code?</summary>
+        <p>The <a href="https://github.com/MinishFan/MinishCap">game repository</a> includes the code, instructions for running it locally and a <a href="https://github.com/MinishFan/MinishCap/blob/main/wiki/Completion35.md">completion guide</a>. This <a href="https://github.com/MinishFan/minishfan.github.io">fan site</a> has its own repository.</p>
+      </details>
+    </section>
+  </main>
+  <footer>
+    <div class="wrap">
+      <a class="brand" href="#overview"><img src="images/ezlo.svg" width="46" height="38" alt="">MinishFan</a>
+      <p>Made by a fan. This site and game are unofficial and unaffiliated with Nintendo.<br>
+      The original game, characters, artwork and music belong to their respective owners.</p>
+      <a class="top" href="#overview">Back to top <svg class="icon" aria-hidden="true"><use href="#chevron"/></svg></a>
+    </div>
+  </footer>
+
+  <dialog aria-labelledby="caption">
+    <img alt="" width="1280" height="720">
+    <div class="viewer">
+      <button type="button" class="previous" aria-label="Previous screenshot"><svg class="icon" aria-hidden="true"><use href="#chevron"/></svg></button>
+      <span id="caption" aria-live="polite"></span>
+      <button type="button" class="next" aria-label="Next screenshot"><svg class="icon" aria-hidden="true"><use href="#chevron"/></svg></button>
+    </div>
+    <button class="close" type="button" aria-label="Close screenshot" autofocus><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M6 18 18 6"/></svg></button>
+  </dialog>
+</body>
+</html>
