@@ -1,4 +1,4 @@
-// The text and links are rendered by GitHub Pages. These controls are optional.
+// The walkthrough and its links work without JavaScript.
 const form = document.querySelector('.jump');
 const chapter = document.querySelector('#chapter');
 const contents = document.querySelector('.contents');

@@ -6,7 +6,26 @@
   <meta name="theme-color" content="#fcf7e9">
   <title>{{ page.title | escape }} — The Minish Road walkthrough | MinishFan</title>
   <meta name="description" content="{{ page.description | escape }}">
-  <link rel="canonical" href="{{ page.url | absolute_url }}">
+  {% assign guide_url = page.url | absolute_url | escape %}
+  {% assign share_image = '/images/social-preview.jpg' | absolute_url | escape %}
+  {% assign share_title = page.title | append: ' — The Minish Road walkthrough' | escape %}
+  {% assign image_alt = 'The Minish Road beside a woodland cottage with a red mushroom roof and a footbridge.' %}
+  <link rel="canonical" href="{{ guide_url }}">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="MinishFan">
+  <meta property="og:title" content="{{ share_title }}">
+  <meta property="og:description" content="{{ page.description | escape }}">
+  <meta property="og:url" content="{{ guide_url }}">
+  <meta property="og:image" content="{{ share_image }}">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="{{ image_alt }}">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="{{ share_title }}">
+  <meta name="twitter:description" content="{{ page.description | escape }}">
+  <meta name="twitter:image" content="{{ share_image }}">
+  <meta name="twitter:image:alt" content="{{ image_alt }}">
   <link rel="icon" type="image/svg+xml" href="../images/ezlo.svg">
   <link rel="stylesheet" href="../site.css">
   <link rel="stylesheet" href="guide.css">
