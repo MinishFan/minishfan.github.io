@@ -30,8 +30,19 @@ function jumpToChapter() {
 window.addEventListener('hashchange', jumpToChapter);
 window.addEventListener('load', jumpToChapter);
 
-// Keep wide tables independently scrollable and keyboard-accessible.
+// Repeat column names on phones, where long rows stack vertically.
 for (const table of document.querySelectorAll('article table')) {
+  const headers = table.tHead?.rows[0].cells;
+  if (headers?.length > 2) {
+    table.classList.add('wide');
+    for (const cell of table.querySelectorAll('tbody td')) {
+      const label = document.createElement('span');
+      label.className = 'cell-label';
+      label.setAttribute('aria-hidden', 'true');
+      label.textContent = headers[cell.cellIndex].textContent;
+      cell.prepend(label);
+    }
+  }
   const box = document.createElement('div');
   box.className = 'table-wrap';
   table.before(box);
