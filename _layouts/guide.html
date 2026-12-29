@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fcf7e9">
+  <title>{{ page.title | escape }} — The Minish Road walkthrough | MinishFan</title>
+  <meta name="description" content="{{ page.description | escape }}">
+  <link rel="canonical" href="{{ page.url | absolute_url }}">
+  <link rel="icon" type="image/svg+xml" href="../images/ezlo.svg">
+  <link rel="stylesheet" href="../site.css">
+  <link rel="stylesheet" href="guide.css">
+  <script defer src="guide.js"></script>
+</head>
+<body id="top">
+  {% assign guides = site.pages | where: "layout", "guide" | sort: "position" %}
+  <a class="skip" href="#read">Skip to the walkthrough</a>
+  <header>
+    <div class="wrap masthead">
+      <a class="brand" href="../"><img src="../images/ezlo.svg" width="56" height="47" alt="">MinishFan</a>
+      <nav aria-label="Main">
+        <a href="../">Overview</a>
+        <a href="./" aria-current="location">Walkthrough</a>
+        <a href="../#screenshots">Screenshots</a>
+        <a href="../#faq">FAQ</a>
+      </nav>
+      <a class="button play" href="../MinishCap/">Play here</a>
+    </div>
+  </header>
+
+  <main class="wrap book">
+    <aside aria-label="Walkthrough navigation">
+      <form class="jump" hidden>
+        <label for="chapter">Find your chapter</label>
+        <div>
+          <select id="chapter" required>
+            <option value="">Inventory number…</option>
+            {% for part in guides %}
+              {% if part.first_chapter %}
+                <optgroup label="{{ part.title | escape }}">
+                  {% for number in (part.first_chapter..part.last_chapter) %}
+                    {% assign i = number | minus: 1 %}
+                    <option value="{{ part.url }}#chapter-{{ number }}">{{ number }} · {{ site.data.chapters[i] | escape }}</option>
+                  {% endfor %}
+                </optgroup>
+              {% endif %}
+            {% endfor %}
+          </select>
+          <button type="submit">Go</button>
+        </div>
+      </form>
+      <details class="contents" open>
+        <summary>Walkthrough</summary>
+        {% for part in guides %}
+          {% if part.position == 1 %}<h2>Main story</h2>{% endif %}
+          {% if part.position == 15 %}<h2>Side quests</h2>{% endif %}
+          <a href="{{ part.url }}"{% if page.url == part.url %} aria-current="page"{% endif %}>
+            {% if part.first_chapter %}<span>{{ part.first_chapter }}{% if part.first_chapter != part.last_chapter %}–{{ part.last_chapter }}{% endif %}</span>{% endif %}
+            {{ part.title | escape }}
+          </a>
+        {% endfor %}
+      </details>
+    </aside>
+
+    <div id="read">
+      <div class="trail">
+        <a href="./">Walkthrough</a>
+        <span aria-hidden="true">◆</span>
+        {% if page.position == 0 %}The Minish Road{% elsif page.first_chapter %}
+          {% if page.first_chapter == page.last_chapter %}Chapter {{ page.first_chapter }}{% else %}Chapters {{ page.first_chapter }}–{{ page.last_chapter }}{% endif %}
+        {% else %}Side quests{% endif %}
+      </div>
+      <article>{{ content }}</article>
+      {% assign earlier = page.position | minus: 1 %}
+      {% assign later = page.position | plus: 1 %}
+      <div class="turns">
+        {% if page.position > 0 %}
+          <a href="{{ guides[earlier].url }}"><small>← Previous</small>{{ guides[earlier].title | escape }}</a>
+        {% endif %}
+        {% if guides[later] %}
+          <a class="forward" href="{{ guides[later].url }}"><small>Next →</small>{{ guides[later].title | escape }}</a>
+        {% else %}
+          <a class="forward" href="./"><small>Return to ↑</small>Walkthrough</a>
+        {% endif %}
+      </div>
+      <div class="tools">
+        <a href="#top">Back to top ↑</a>
+        <a href="https://github.com/MinishFan/minishfan.github.io/blob/main/{{ page.path }}">Read Markdown on GitHub</a>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <a class="brand" href="../"><img src="../images/ezlo.svg" width="46" height="38" alt="">MinishFan</a>
+      <p>Made by a fan. This site and game are unofficial and unaffiliated with Nintendo.<br>
+      The original game, characters, artwork and music belong to their respective owners.</p>
+    </div>
+  </footer>
+</body>
+</html>

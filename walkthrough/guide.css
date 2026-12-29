@@ -1,0 +1,152 @@
+/* Reader layout uses the homepage type, parchment and colors. */
+:root { scroll-padding-top: 20px }
+.masthead .button { min-height: 43px; padding: 0 23px; font-size: 1rem }
+.book {
+  display: grid;
+  grid-template-columns: minmax(230px, 26%) minmax(0, 1fr);
+  gap: clamp(35px, 5vw, 78px);
+  align-items: start;
+  max-width: 1220px;
+  padding: clamp(32px, 4vw, 64px) 0 76px;
+}
+aside {
+  background: #f5efdc;
+  border: 1px solid var(--line);
+  border-radius: 15px;
+  padding: 18px;
+  position: sticky;
+  top: 20px;
+  max-height: calc(100dvh - 40px);
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: var(--line) transparent;
+}
+.jump { padding-bottom: 16px; border-bottom: 1px solid var(--line) }
+.jump label, .trail, .contents h2, .turns small {
+  font: 900 .74rem/1.5 "Nunito Sans", sans-serif;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: #79551f;
+}
+.jump div { display: flex; gap: 7px; margin-top: 8px }
+.jump select, .jump button { font: 700 1rem "Nunito Sans", sans-serif; border-radius: 8px }
+.jump select { color: var(--ink); background: #fffdf6; border: 1px solid #afa279; padding: 8px 6px; flex: 1; min-width: 0 }
+.jump button { background: var(--ink); color: white; border: 0; flex: none }
+.jump button:hover { background: #176345 }
+.contents { border: none }
+.contents summary { padding: .8em 0; font-size: 1.12rem }
+.contents h2 { margin: 20px 7px 6px }
+.contents a {
+  display: flex;
+  gap: 10px;
+  border-radius: 6px;
+  padding: 7px;
+  font-size: .96rem;
+  font-weight: 720;
+  line-height: 1.35;
+}
+.contents a span { font-size: .85rem; width: 4.3em; flex: none; font-variant-numeric: tabular-nums; align-self: center }
+.contents a:hover { background: #e5e5c9 }
+.contents [aria-current] { color: #fffcef; background: #1a6043 }
+.contents [aria-current]:hover { background: var(--ink) }
+#read { width: 100%; max-width: 820px; min-width: 0 }
+.trail, .tools, .turns { display: flex; align-items: center; flex-wrap: wrap; gap: 10px }
+.trail span { color: var(--gold); font-size: .8em }
+.trail a:hover, .tools a:hover { text-decoration: underline }
+article {
+  font-size: clamp(1.05rem, 1.32vw, 1.19rem);
+  line-height: 1.65;
+  color: #323c32;
+  overflow-wrap: anywhere;
+}
+article h1, article h2, article h3 { width: auto; color: var(--ink); text-wrap: balance }
+article h1 {
+  font-size: clamp(2.15rem, 4.2vw, 3.65rem);
+  line-height: 1.08;
+  letter-spacing: -.042em;
+  text-shadow: 0 2px #e2cfa0;
+  margin: 16px 0 22px;
+}
+article h1 + p { font-size: 1.1em }
+article h2 {
+  font-size: clamp(1.42rem, 2.45vw, 2.02rem);
+  padding-top: 24px;
+  border-top: 1px solid var(--line);
+  margin: 1.5em 0 .58em;
+  letter-spacing: -.032em;
+}
+article h3 { font-size: 1.18em; margin: 1.35em 0 .35em }
+article p { margin: .85em 0 }
+article strong { color: var(--ink) }
+article a:not(.button) { color: #146044; text-underline-offset: .14em; text-decoration: underline; font-weight: 800 }
+article a:hover:not(.button) { color: #885118 }
+article ul, article ol { margin: .6em 0 1.2em; padding-left: 1.6em }
+article li { margin-block: .62em; padding-left: .3em }
+article li::marker { color: #805823; font-weight: 900 }
+article img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 12px;
+  box-shadow: 0 3px 8px #3b2b1925;
+  margin: 1.4em auto .6em;
+}
+article p:has(img) + p > em:only-child {
+  display: block;
+  color: #5a5e48;
+  font-size: .91em;
+  margin-top: -.25em;
+}
+article blockquote {
+  background: #f4edd4;
+  border-left: 4px solid var(--gold);
+  border-radius: 0 8px 8px 0;
+  padding: 1px 21px;
+  margin: 23px 0;
+}
+article table { border-collapse: collapse; width: 100%; font-size: .93em; margin: 1.4em 0 }
+article th, article td { padding: .68em .8em; vertical-align: top; border-bottom: 1px solid var(--line); text-align: left }
+article th { background: #23513b; color: white }
+article tr:nth-child(even) { background: #f5efdf }
+article td:first-child { font-weight: 800; color: var(--ink) }
+.table-wrap { overflow-x: auto; scrollbar-color: var(--gold) transparent }
+.table-wrap:focus-visible { outline-offset: -2px }
+article .download { width: fit-content; margin: 24px 0 14px; font-size: 1rem; text-align: center; padding: 12px 24px }
+.turns, .tools { justify-content: space-between }
+.turns { margin: 52px 0 18px; border-block: 1px solid var(--line); padding-block: 20px; font-weight: 850 }
+.turns a { max-width: 48% }
+.turns a:hover { color: #8e5311 }
+.turns small { display: block; margin-bottom: 4px }
+.turns .forward { text-align: right; margin-left: auto }
+.tools { font-size: .91rem; font-weight: 700 }
+@media (max-width: 990px) {
+  .book { display: block; max-width: 800px; padding-top: 24px }
+  aside { position: static; max-height: none; margin-bottom: 28px; padding: 12px 16px }
+  .jump { display: flex; align-items: center; gap: 14px; padding-bottom: 11px }
+  .jump[hidden] { display: none }
+  .jump div { flex: 1; margin: 0; min-width: 0 }
+  .contents summary { padding: 10px 0 0 }
+  .contents[open] summary { padding-bottom: 10px }
+}
+@media (max-width: 640px) {
+  .masthead .button { min-height: 39px; font-size: .92rem; padding: 0 16px }
+  .jump { display: block }
+  .jump div { margin-top: 6px }
+  aside { padding-top: 8px }
+  .trail { font-size: .68rem; gap: 7px }
+  article h1 { font-size: clamp(1.8rem, 8vw, 2.2rem) }
+  article h2 { font-size: 1.35rem }
+  article blockquote { padding-inline: 14px }
+  article table { font-size: .92rem }
+  article th, article td { padding: .5em }
+  article td:first-child { min-width: 3.3em }
+  article table:has(th:nth-child(3)) { min-width: 480px }
+  .tools { font-size: .83rem }
+}
+@media print {
+  header, aside, footer, .turns, .tools, .skip { display: none }
+  .book { display: block; width: 100%; padding: 0 }
+  article h2, article h3 { break-after: avoid }
+  article img, tr { break-inside: avoid }
+  article img { width: 70% }
+}

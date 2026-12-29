@@ -1,0 +1,10 @@
+title: MinishFan
+url: https://minishfan.github.io
+markdown: kramdown
+kramdown:
+  input: GFM
+  hard_wrap: false
+titles_from_headings:
+  enabled: false
+exclude:
+  - README.md

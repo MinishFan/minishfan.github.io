@@ -323,11 +323,17 @@ footer p { font-size: .9rem; color: #535948 }
   footer .wrap { flex-wrap: wrap }
   footer p { order: 1; width: 100% }
 }
+@media (min-width: 761px) and (max-width: 900px) {
+  .masthead { gap: 16px }
+  nav { gap: 15px }
+  nav a, .github { font-size: .9rem }
+  .external { display: none }
+}
 @media (max-width: 760px) {
   :root { --wrap: 90% }
   .masthead { flex-wrap: wrap; padding: 11px 0 9px; gap: 6px }
-  nav { order: 1; width: 100%; justify-content: center; gap: 10vw }
-  nav a, .github { font-size: .92rem }
+  nav { order: 1; width: 100%; justify-content: space-between; gap: 5px }
+  nav a, .github { font-size: clamp(.74rem, 3.75vw, .93rem) }
   nav a { padding-block: 7px }
   nav a[aria-current]::after { bottom: 0 }
   nav a[aria-current]::before { bottom: -4px }
