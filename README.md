@@ -12,6 +12,6 @@ The homepage is static HTML. To preview the entire site locally, run `jekyll ser
 
 The walkthrough screenshots come from the running game at saved checkpoints. Some scenes were staged in game to show a particular switch or encounter.
 
-The woodland cover is an AI-generated illustration. The gallery shows scenes rendered in the game. The original game, characters, artwork and audio belong to their respective owners.
+The homepage and social preview use the forest clearing, title emblem and four Elements from the game's title screen. The gallery shows scenes rendered in the game. The original game, characters, artwork and audio belong to their respective owners.
 
 The site hosts [Cinzel](fonts/cinzel-OFL.txt) and [Nunito Sans](fonts/nunitosans-OFL.txt) under the SIL Open Font License.
